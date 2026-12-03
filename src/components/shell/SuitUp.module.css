@@ -1,0 +1,66 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+.plates {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+}
+.plate {
+  display: block;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.35), transparent 8%, transparent 92%, rgb(0 0 0 / 0.35)),
+    linear-gradient(180deg, var(--color-red-deep), var(--color-red) 45%, var(--color-red-deep));
+  border-left: 1px solid rgb(0 0 0 / 0.45);
+}
+.plate[data-tone="gold"] {
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.3), transparent 8%, transparent 92%, rgb(0 0 0 / 0.3)),
+    linear-gradient(180deg, #7d5a17, var(--color-gold) 48%, #6d4e12);
+}
+.hud {
+  position: relative;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+}
+.ring {
+  width: min(52vmin, 300px);
+  height: auto;
+}
+.ringBase {
+  fill: rgb(10 11 13 / 0.7);
+  stroke: rgb(127 227 245 / 0.2);
+  stroke-width: 1;
+}
+.ringDraw {
+  fill: none;
+  stroke: var(--color-arc);
+  stroke-width: 2;
+  stroke-dasharray: 754;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  filter: drop-shadow(0 0 6px rgb(127 227 245 / 0.8));
+}
+.ringTicks {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 6;
+  stroke-dasharray: 2 8.26;
+  opacity: 0.8;
+}
+.text {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vmin, 2.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}

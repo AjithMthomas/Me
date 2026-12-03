@@ -1,0 +1,73 @@
+.ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid rgb(127 227 245 / 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    width 0.35s var(--ease-out-expo),
+    height 0.35s var(--ease-out-expo),
+    margin 0.35s var(--ease-out-expo),
+    opacity 0.25s,
+    background-color 0.25s,
+    border-color 0.25s,
+    scale 0.15s;
+}
+.ring::before,
+.ring::after {
+  content: "";
+  position: absolute;
+  background: var(--color-arc);
+  opacity: 0.7;
+}
+.ring::before {
+  width: 1px;
+  height: 6px;
+  top: -4px;
+  left: 50%;
+}
+.ring::after {
+  height: 1px;
+  width: 6px;
+  left: -4px;
+  top: 50%;
+}
+.ring[data-on="true"] {
+  opacity: 1;
+}
+.ring[data-mode="hover"] {
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-color: var(--color-gold);
+}
+.ring[data-mode="label"] {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  background: rgb(200 30 54 / 0.92);
+  border-color: transparent;
+}
+.ring[data-press="true"] {
+  scale: 0.85;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ring[data-mode="label"] .label {
+  opacity: 1;
+}

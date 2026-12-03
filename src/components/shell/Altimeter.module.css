@@ -1,0 +1,102 @@
+.alt {
+  display: none;
+}
+@media (min-width: 1360px) and (pointer: fine) {
+  .alt {
+    display: block;
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    z-index: 40;
+    height: 44vh;
+    translate: 0 -50%;
+  }
+}
+.track {
+  position: relative;
+  width: 12px;
+  height: 100%;
+  border-right: 1px solid var(--color-line);
+}
+.tick {
+  position: absolute;
+  right: -1px;
+  width: 10px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  background: rgb(236 234 228 / 0.35);
+  cursor: pointer;
+  transition:
+    width 0.3s var(--ease-out-expo),
+    background 0.3s;
+}
+.tick::before {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
+.tick[data-on="true"] {
+  width: 16px;
+  background: var(--color-gold);
+}
+.marker {
+  --p: 0;
+  position: absolute;
+  right: -4px;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--color-arc);
+  box-shadow: 0 0 10px rgb(127 227 245 / 0.7);
+  transform: translateY(calc(var(--p) * 44vh));
+}
+@supports (animation-timeline: scroll()) {
+  .marker {
+    animation: ride linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes ride {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(44vh);
+  }
+}
+/* Vertical, beside the track, so it stays in the page gutter and never covers content. */
+.label {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-arc);
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+/* On the silver and gold grounds */
+.alt[data-ground="light"] .track {
+  border-color: rgb(18 20 24 / 0.3);
+}
+.alt[data-ground="light"] .tick {
+  background: rgb(18 20 24 / 0.45);
+}
+.alt[data-ground="light"] .tick[data-on="true"] {
+  background: var(--color-ink-dark);
+}
+.alt[data-ground="light"] .marker {
+  background: var(--color-ink-dark);
+  box-shadow: none;
+}
+.alt[data-ground="light"] .label {
+  color: var(--color-ink-dark);
+}

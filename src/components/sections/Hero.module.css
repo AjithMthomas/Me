@@ -1,0 +1,503 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding-top: var(--nav-h);
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* Workshop light: the reactor's cyan spill and a red pool on the floor */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 55% at 70% 38%, rgb(127 227 245 / 0.09), transparent 70%),
+    radial-gradient(50% 40% at 72% 100%, rgb(200 30 54 / 0.16), transparent 70%);
+}
+
+/* ── Corners (reference 1's corner labels) ── */
+.corners {
+  position: absolute;
+  inset: calc(var(--nav-h) + 20px) 0 22px 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.corner {
+  position: absolute;
+  color: var(--color-muted);
+  display: grid;
+  gap: 0.6rem;
+}
+.rule {
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: rgb(236 234 228 / 0.45);
+}
+.tl {
+  left: 0;
+  top: 0;
+}
+.tl li {
+  letter-spacing: 0.24em;
+}
+.tr {
+  right: 0;
+  top: 0;
+  text-align: right;
+  justify-items: end;
+}
+.clock {
+  color: var(--color-ink);
+}
+.bl {
+  left: 0;
+  bottom: 0;
+}
+.br {
+  right: 0;
+  bottom: 0;
+  text-align: right;
+  justify-items: end;
+}
+.scrollCue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.scrollLine {
+  position: relative;
+  display: inline-block;
+  width: 1px;
+  height: 36px;
+  background: rgb(236 234 228 / 0.2);
+  overflow: hidden;
+}
+.scrollLine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-gold);
+  animation: drip 2.2s var(--ease-in-out-quart) infinite;
+}
+@keyframes drip {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* ── Main grid ── */
+.grid {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.5rem 0;
+}
+.copy {
+  position: relative;
+  z-index: 2;
+}
+.title {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.name {
+  font-size: clamp(4.25rem, 1.6rem + 9.5vw, 8.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.role {
+  font-size: clamp(1.375rem, 1rem + 1.2vw, 2.125rem);
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  color: var(--color-gold);
+}
+.lead {
+  color: var(--color-muted);
+  margin-bottom: 2rem;
+  max-width: 30em;
+}
+.strong {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.contacts {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  color: inherit;
+}
+.contacts a:hover {
+  color: var(--color-ink);
+}
+
+/* ── Stage: the pilot in front of the reactor ── */
+.stage {
+  --mx: 0;
+  --my: 0;
+  /* The figure's height and footing; the reactor sits behind its chest (a quarter down). */
+  --fig-h: 78cqh;
+  --fig-b: 12cqh;
+  position: relative;
+  height: 520px;
+  container-type: size;
+}
+.rig {
+  position: absolute;
+  left: 50%;
+  top: calc(100cqh - var(--fig-b) - var(--fig-h) * 0.75);
+  width: min(66cqh, 98cqw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transform: perspective(900px) rotateY(calc(var(--mx) * 9deg)) rotateX(calc(var(--my) * -9deg));
+}
+.glow {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(127 227 245 / 0.55), rgb(127 227 245 / 0.12) 45%, transparent 70%);
+  filter: blur(8px);
+}
+.core {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+}
+.rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rings circle {
+  fill: none;
+}
+.ticks {
+  stroke: var(--color-ink);
+  stroke-width: 3;
+  stroke-dasharray: 0.6 4.53;
+  opacity: 0.4;
+}
+.hair {
+  stroke: var(--color-ink);
+  stroke-width: 0.3;
+  opacity: 0.35;
+}
+.arcs {
+  stroke: var(--color-gold);
+  stroke-width: 1.1;
+  stroke-dasharray: 92 49.4;
+  opacity: 0.85;
+}
+.dash {
+  stroke: var(--color-red-hot);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 6;
+  opacity: 0.8;
+}
+.cross line {
+  stroke: var(--color-arc);
+  stroke-width: 0.8;
+}
+.bars line {
+  stroke: var(--color-arc);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.bars[data-on="true"] line {
+  opacity: 0.85;
+}
+.progress {
+  stroke: var(--color-gold);
+  stroke-width: 1.4;
+  transform: rotate(-90deg);
+  transition: stroke-dashoffset 0.1s linear;
+}
+.svgLabel {
+  font-family: var(--font-mono);
+  font-size: 6.5px;
+  letter-spacing: 0.14em;
+  fill: var(--color-arc);
+  opacity: 0.85;
+}
+.spinSlow {
+  animation: spin 140s linear infinite;
+  transform-origin: 0 0;
+}
+.spinBack {
+  animation: spin 70s linear infinite reverse;
+  transform-origin: 0 0;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.play {
+  position: absolute;
+  left: 50%;
+  bottom: 1cqh;
+  translate: -50% 0;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0 1rem 0 0.4rem;
+  border: 1px solid rgb(127 227 245 / 0.45);
+  border-radius: 2px;
+  background: rgb(10 11 13 / 0.82);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s,
+    transform 0.35s var(--ease-out-expo);
+}
+.play:hover {
+  border-color: var(--color-arc);
+  transform: translateY(-2px);
+}
+.play:active {
+  transform: translateY(0) scale(0.98);
+}
+.play[aria-pressed="true"] {
+  border-color: var(--color-gold);
+}
+.playIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 2px;
+  background: var(--color-arc);
+  color: var(--color-ink-dark);
+}
+.play[aria-pressed="true"] .playIcon {
+  background: var(--color-gold);
+}
+.playTime {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.pad {
+  position: absolute;
+  left: 50%;
+  bottom: var(--fig-b);
+  width: min(54cqh, 92cqw);
+  aspect-ratio: 1;
+  /* one transform: the minifier drops a separate translate beside it */
+  transform: translate(-50%, 50%) perspective(800px) rotateX(76deg);
+  pointer-events: none;
+}
+.pad span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgb(127 227 245 / 0.45);
+}
+.pad span:nth-child(2) {
+  inset: 14%;
+  border-style: dashed;
+  border-color: rgb(217 164 65 / 0.6);
+  animation: spin 40s linear infinite;
+}
+.pad span:nth-child(3) {
+  inset: 30%;
+  background: radial-gradient(circle, rgb(127 227 245 / 0.35), transparent 70%);
+  border: 0;
+}
+
+.figure {
+  position: absolute;
+  left: 50%;
+  bottom: var(--fig-b);
+  height: var(--fig-h);
+  width: auto;
+  translate: -50% 0;
+  transform: translate(calc(var(--mx) * -8px), calc(var(--my) * -4px));
+  filter: drop-shadow(0 28px 30px rgb(0 0 0 / 0.55));
+  z-index: 2;
+  user-select: none;
+}
+
+.captions {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--fig-b) + 6cqh);
+  z-index: 5;
+  width: min(92cqw, 30rem);
+  padding: 0.75rem 1rem;
+  background: rgb(10 11 13 / 0.88);
+  border: 1px solid var(--color-line);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.3s,
+    transform 0.4s var(--ease-out-expo);
+}
+.captions[data-on="true"] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ── Phones and tablets: copy first, the stage under it ── */
+@media (max-width: 1023px) {
+  .corners {
+    display: none;
+  }
+  .grid {
+    padding-top: 2rem;
+    align-content: start;
+  }
+  .actions a {
+    flex: 1 1 auto;
+  }
+}
+@media (max-width: 819px) {
+  .svgLabel {
+    display: none;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .stage {
+    height: min(640px, 62svh);
+  }
+  .actions a {
+    flex: 0 1 auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    padding-block: 0;
+  }
+  .copy {
+    grid-column: 1 / span 6;
+  }
+  .stage {
+    --fig-h: 80cqh;
+    --fig-b: 10cqh;
+    grid-column: 7 / span 6;
+    height: calc(100svh - var(--nav-h));
+    min-height: 600px;
+    max-height: 980px;
+    align-self: end;
+  }
+}
+@media (min-width: 1200px) {
+  .copy {
+    grid-column: 1 / span 5;
+  }
+  .stage {
+    grid-column: 6 / span 7;
+  }
+}
+@media (max-height: 819px) and (min-width: 1024px) {
+  .tl,
+  .tr {
+    display: none;
+  }
+}
+
+/* The entrance's first frame, painted before the script loads (html[data-enter], lib/boot.ts). Dim, never hidden;
+   the actions are left alone. If the script never arrives, everything settles to rest on its own. */
+:global(html[data-enter]) .name,
+:global(html[data-enter]) .role {
+  opacity: 0.35;
+  filter: blur(2px);
+}
+:global(html[data-enter]) .lead,
+:global(html[data-enter]) .contacts {
+  opacity: 0.5;
+}
+:global(html[data-enter]) .rings {
+  opacity: 0.2;
+  transform: scale(0.82) rotate(-40deg);
+}
+:global(html[data-enter]) .core {
+  opacity: 0;
+}
+:global(html[data-enter]) .figure,
+:global(html[data-enter]) .pad {
+  opacity: 0.2;
+}
+:global(html[data-enter]) :is(.name, .role) {
+  animation: settle-sharp 0.8s 2.5s forwards;
+}
+:global(html[data-enter]) :is(.lead, .contacts, .core, .figure, .pad) {
+  animation: settle 0.8s 2.5s forwards;
+}
+:global(html[data-enter]) .rings {
+  animation: settle-rings 0.8s 2.5s forwards;
+}
+@keyframes settle {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes settle-sharp {
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes settle-rings {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinSlow,
+  .spinBack,
+  .pad span:nth-child(2),
+  .scrollLine::after {
+    animation: none;
+  }
+  .rig,
+  .figure {
+    transform: none;
+  }
+}

@@ -1,0 +1,271 @@
+.cases {
+  border-top: 1px solid var(--color-line);
+}
+.head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.title {
+  max-width: 16ch;
+}
+.lead {
+  color: var(--color-muted);
+}
+
+.grid {
+  display: grid;
+  gap: 2rem;
+}
+
+/* Tabs */
+.tabs {
+  display: grid;
+  align-content: start;
+  border-top: 1px solid var(--color-line);
+}
+.tab {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  width: 100%;
+  min-height: 64px;
+  padding: 1rem 0.75rem 1rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-muted);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    background-color 0.3s,
+    padding-left 0.45s var(--ease-out-expo);
+}
+.tab::after {
+  /* a gold line that draws along the bottom of the selected file */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+.tab:hover {
+  color: var(--color-ink);
+  padding-left: 0.4rem;
+}
+.tab[aria-selected="true"] {
+  color: var(--color-ink);
+  padding-left: 0.4rem;
+}
+.tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+.tabNum {
+  color: var(--color-gold);
+}
+.tabText {
+  display: grid;
+  gap: 0.15rem;
+}
+.tabName {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.tabKind {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* Panel */
+.panel {
+  min-width: 0;
+}
+.panel:focus-visible {
+  outline-offset: 8px;
+}
+.name {
+  font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);
+  line-height: 0.92;
+}
+.role {
+  margin-top: 0.75rem;
+  color: var(--color-gold-soft);
+}
+.summary {
+  margin-top: 1rem;
+  max-width: 40em;
+  color: var(--color-muted);
+}
+
+.blueprint {
+  margin-top: 1.75rem;
+  border: 1px solid rgb(127 227 245 / 0.2);
+  background:
+    linear-gradient(rgb(127 227 245 / 0.06) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgb(127 227 245 / 0.06) 1px, transparent 1px) 0 0 / 20px 20px,
+    radial-gradient(80% 90% at 50% 50%, rgb(127 227 245 / 0.07), transparent 70%),
+    #0c1116;
+}
+.scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+  padding: 0.75rem;
+}
+/* the wire's route, faint, under the line that draws in */
+.track {
+  fill: none;
+  stroke: var(--color-arc);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  opacity: 0.3;
+}
+.edge {
+  fill: none;
+  stroke: var(--color-arc);
+  stroke-width: 1.4;
+  opacity: 0.75;
+}
+.pulse {
+  fill: var(--color-gold-soft);
+}
+.node {
+  fill: rgb(10 11 13 / 0.85);
+  stroke: var(--color-arc);
+  stroke-width: 1.2;
+}
+.label {
+  fill: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.rejectEdge {
+  fill: none;
+  stroke: var(--color-red-hot);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 5;
+}
+.rejectNode {
+  fill: rgb(110 14 29 / 0.35);
+  stroke: var(--color-red-hot);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+.rejectLabel {
+  fill: #ffb3bd;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.strike {
+  stroke: var(--color-red-hot);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+.toggle[aria-pressed="true"] {
+  --btn-bd: var(--color-red-hot);
+  --btn-fg: #ffb3bd;
+}
+.swipe {
+  color: var(--color-muted);
+}
+
+.log {
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--color-line);
+}
+.logRow {
+  display: grid;
+  gap: 0.35rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--color-line);
+  overflow: hidden;
+}
+.logRow dt {
+  color: var(--color-gold);
+}
+.logRow dd {
+  max-width: 44em;
+}
+.rejectedRow dt {
+  color: #ff8f9d;
+}
+.rejectedRow dd {
+  color: var(--color-muted);
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.tech li {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  color: var(--color-muted);
+}
+
+@media (min-width: 640px) {
+  .swipe {
+    display: none;
+  }
+  .logRow {
+    grid-template-columns: 11rem 1fr;
+  }
+}
+@media (min-width: 1024px) {
+  .head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: end;
+  }
+  .title {
+    grid-column: 1 / span 7;
+  }
+  .lead {
+    grid-column: 8 / span 5;
+  }
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .tabs {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--nav-h) + 1.5rem);
+    align-self: start;
+  }
+  .panel {
+    grid-column: 6 / span 7;
+  }
+}

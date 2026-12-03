@@ -1,70 +1,42 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import AboutSection from "@/components/AboutSection";
-import SkillsSection from "@/components/SkillsSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import WorkSection from "@/components/WorkSection";
-import EducationSection from "@/components/EducationSection";
-import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
+import { Nav } from "@/components/shell/Nav";
+import { SmoothScroll } from "@/components/shell/SmoothScroll";
+import { Altimeter } from "@/components/shell/Altimeter";
+import { Reticle } from "@/components/shell/Reticle";
+import { SuitUp } from "@/components/shell/SuitUp";
+import { Hero } from "@/components/sections/Hero";
+import { Pilot } from "@/components/sections/Pilot";
+import { Hangar } from "@/components/sections/Hangar";
+import { PhoneArc } from "@/components/sections/PhoneArc";
+import { Cases } from "@/components/sections/Cases";
+import { Marks } from "@/components/sections/Marks";
+import { Loadout } from "@/components/sections/Loadout";
+import { Console } from "@/components/sections/Console";
+import { Comms, Footer } from "@/components/sections/Comms";
 
 export default function Home() {
-  const [isPlaying, setIsPlaying] = useState(false);
-
-  useEffect(() => {
-    // Clean hash from URL bar if present on load while maintaining scroll position
-    if (typeof window !== "undefined" && window.location.hash) {
-      const targetId = window.location.hash.replace("#", "");
-      window.history.replaceState(null, "", window.location.pathname);
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  }, []);
-
-  const handleToggleSpeech = () => {
-    setIsPlaying((prev) => !prev);
-  };
-
-  const handleResetSpeech = () => {
-    setIsPlaying(false);
-  };
-
   return (
-    <main
-      style={{
-        position: "relative",
-        width: "100%",
-        minHeight: "100vh",
-        backgroundColor: "var(--canvas-bg)",
-        overflowX: "hidden",
-      }}
-    >
-      {/* Editorial Navigation Bar */}
-      <Navigation
-        isPlaying={isPlaying}
-        onToggleSpeech={handleToggleSpeech}
-      />
-
-      {/* Hero Section matching the reference with horizontally centered avatar */}
-      <Hero
-        isPlaying={isPlaying}
-        onToggleSpeech={handleToggleSpeech}
-        onResetSpeech={handleResetSpeech}
-      />
-
-      {/* Verified Professional Sections from Ajith M T Resume */}
-      <AboutSection />
-      <SkillsSection />
-      <ExperienceSection />
-      <WorkSection />
-      <EducationSection />
-      <ContactSection />
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <SmoothScroll />
+      <Nav />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <Pilot />
+        <Hangar />
+        <PhoneArc />
+        <Cases />
+        <Marks />
+        <Loadout />
+        <Console />
+        <Comms />
+      </main>
       <Footer />
-    </main>
+      <Altimeter />
+      <Reticle />
+      <SuitUp />
+      <div className="grain" aria-hidden="true" />
+    </>
   );
 }

@@ -1,0 +1,181 @@
+/* Red lacquer ground: hot-rod red at the top deepening below, with a clear-coat sheen across it. */
+.marks {
+  background:
+    linear-gradient(112deg, rgb(255 255 255 / 0.09), transparent 30%),
+    linear-gradient(292deg, rgb(255 255 255 / 0.035), transparent 26%),
+    radial-gradient(85% 65% at 82% 0%, rgb(224 40 63 / 0.4), transparent 70%),
+    linear-gradient(180deg, color-mix(in oklab, var(--color-red) 82%, #000) 0%, var(--color-red-deep) 100%);
+  color: var(--color-ink);
+}
+.head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+.title {
+  max-width: 14ch;
+}
+.lead {
+  color: rgb(236 234 228 / 0.92);
+}
+
+/* ── The gantry ── */
+.gantry {
+  --n: clamp(3.5rem, 2.4rem + 5vw, 4.75rem);
+  display: grid;
+}
+.bay {
+  --f: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+}
+.num {
+  grid-column: 1;
+  grid-row: 2;
+  padding-top: 1.1rem;
+  font-size: var(--n);
+  color: rgb(236 234 228 / 0.3);
+  transition:
+    color 0.6s,
+    text-shadow 0.8s;
+}
+.bay[data-kind="education"] .num {
+  font-size: calc(var(--n) * 0.62);
+}
+.bay[data-lit="true"] .num {
+  color: var(--color-gold);
+  text-shadow: 0 0 28px rgb(217 164 65 / 0.35);
+}
+/* The open bay: an outline numeral, a dashed stretch of rail */
+.bay[data-kind="next"] .num {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(236 234 228 / 0.4);
+}
+.bay[data-kind="next"][data-lit="true"] .num {
+  color: transparent;
+  -webkit-text-stroke-color: var(--color-gold-soft);
+  text-shadow: none;
+}
+
+.rail {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  position: relative;
+  height: 1px;
+  background: rgb(236 234 228 / 0.24);
+}
+.bay[data-kind="next"] .rail {
+  background: repeating-linear-gradient(90deg, rgb(236 234 228 / 0.4) 0 6px, transparent 6px 12px);
+}
+.fill {
+  position: absolute;
+  inset: -0.5px 0;
+  background: var(--color-gold);
+  transform-origin: left;
+  transform: scaleX(var(--f));
+}
+
+.info {
+  grid-column: 2;
+  grid-row: 2;
+  padding-block: 1.1rem 1.75rem;
+  min-width: 0;
+}
+.role {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.625rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.bay[data-kind="education"] .role {
+  font-size: 1.375rem;
+}
+.org {
+  margin-top: 0.4rem;
+  color: rgb(236 234 228 / 0.92);
+  font-size: 0.9375rem;
+}
+.meta {
+  margin-top: 0.35rem;
+  color: var(--color-gold-soft);
+}
+.body {
+  margin-top: 0.75rem;
+  max-width: 36em;
+  color: rgb(236 234 228 / 0.9);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.cta {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .gantry {
+    --n: clamp(4.5rem, 2rem + 5vw, 5.5rem);
+  }
+  .bay {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+}
+
+/* Wide: six bays across, numerals standing on one rail, readouts hanging under it. */
+@media (min-width: 1024px) {
+  .head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: end;
+  }
+  .title {
+    grid-column: 1 / span 7;
+  }
+  .lead {
+    grid-column: 8 / span 5;
+  }
+  .gantry {
+    --n: clamp(5rem, 1rem + 6vw, 8rem);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+  }
+  .bay {
+    grid-row: span 3;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    column-gap: 0;
+  }
+  .num {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    padding: 0 1.25rem 0.9rem;
+  }
+  .rail {
+    grid-row: 2;
+  }
+  .info {
+    grid-column: 1;
+    grid-row: 3;
+    padding: 1.25rem 1.25rem 0;
+  }
+  /* uprights drop from the rail between bays */
+  .bay + .bay .info {
+    border-left: 1px solid rgb(236 234 228 / 0.14);
+  }
+  .bay:first-child .num,
+  .bay:first-child .info {
+    padding-left: 0;
+  }
+  .body {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .num {
+    transition: none;
+  }
+}

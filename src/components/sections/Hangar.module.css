@@ -1,0 +1,414 @@
+/* The client's brand colour, animated between sites (shown off as @property). */
+@property --tint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1f7a43;
+}
+
+.hangar {
+  position: relative;
+  border-top: 1px solid var(--color-line);
+}
+
+/* ───────── Desktop: the drum (reference 1) ───────── */
+.stage {
+  display: none;
+  position: relative;
+  height: 100svh;
+  padding-top: var(--nav-h);
+  overflow: hidden;
+  transition: --tint 0.9s ease;
+}
+.grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  padding-block: clamp(1.25rem, 3vh, 2.5rem);
+}
+
+.left {
+  grid-column: 1 / span 5;
+  container-type: inline-size;
+  position: relative;
+  z-index: 2;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.25rem;
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.75rem, 1rem + 1.5vw, 2.5rem);
+  line-height: 0.95;
+  max-width: 12ch;
+}
+.swap {
+  align-self: center;
+}
+.mask {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.04em;
+}
+.line {
+  display: block;
+}
+.num {
+  font-size: clamp(4.5rem, 1rem + 11vh, 9rem);
+  color: var(--color-gold);
+}
+.of {
+  font-size: 0.26em;
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+  margin-left: 0.5em;
+  vertical-align: top;
+}
+.name {
+  margin-top: 0.75rem;
+  /* the tall screen and the column width both cap it, so "Counselling" always fits */
+  font-size: min(clamp(2.75rem, 0.5rem + 6.4vh, 5rem), 18.5cqi);
+  line-height: 0.9;
+}
+.meta {
+  margin-top: 1.1rem;
+  color: var(--color-gold-soft);
+}
+.built {
+  margin-top: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+  max-width: 30em;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.built li,
+.itemBuilt li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+.built li::before,
+.itemBuilt li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 5px;
+  height: 5px;
+  rotate: 45deg;
+  background: var(--color-arc);
+}
+
+.foot {
+  display: grid;
+  gap: 1.25rem;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.host {
+  color: var(--color-muted);
+}
+/* one row of six at every drum width: the cells share the column, up to 52px each */
+.index {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 52px));
+  gap: 6px;
+}
+.dot {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background-color 0.3s,
+    transform 0.35s var(--ease-out-expo);
+}
+.dot:hover {
+  color: var(--color-ink);
+  border-color: var(--color-gold);
+  transform: translateY(-2px);
+}
+.dot:active {
+  transform: scale(0.96);
+}
+.dot[aria-current="true"] {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-ink-dark);
+}
+
+/* The drum */
+.drumCol {
+  grid-column: 6 / span 7;
+  position: relative;
+  min-height: 0;
+}
+.glow {
+  position: absolute;
+  inset: 8% -6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--tint) 60%, transparent), transparent);
+  filter: blur(40px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.drum {
+  --cw: min(100%, calc((100svh - var(--nav-h)) * 0.78));
+  position: absolute;
+  inset: calc(-1 * clamp(1.25rem, 3vh, 2.5rem)) 0;
+}
+.card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--cw);
+  border: 1px solid rgb(236 234 228 / 0.14);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.85);
+  transform-origin: 50% 50%;
+  will-change: transform, filter;
+  cursor: pointer;
+  user-select: none;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-ground);
+  opacity: var(--dim, 0);
+  pointer-events: none;
+}
+.bar {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+  background: #16181d;
+  border-bottom: 1px solid rgb(236 234 228 / 0.08);
+}
+/* live marker: the site's diamond bullet in hot-rod red */
+.pip {
+  width: 6px;
+  height: 6px;
+  rotate: 45deg;
+  background: var(--color-red-hot);
+}
+/* HUD corner brackets around the centre slot; every card passes through them */
+.lock {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 200;
+  width: calc(var(--cw) + 28px);
+  height: calc(var(--cw) * 0.625 + 28px + 28px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.lock i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 0 solid var(--color-arc);
+  opacity: 0.85;
+}
+.lock i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+.lock i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 1px 1px 0 0;
+}
+.lock i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1px 1px;
+}
+.lock i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}
+.barHost {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+.shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.img {
+  object-fit: cover;
+  object-position: top;
+  transition: scale 0.6s var(--ease-out-expo);
+}
+.card[data-cursor="Open"]:hover .img {
+  scale: 1.025;
+}
+
+/* Right column: rule, spaced readout, frame count */
+.right {
+  display: none;
+}
+.rule {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-line);
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-gold);
+  transform-origin: top;
+  scale: 1 var(--prog, 0);
+}
+.words {
+  writing-mode: vertical-rl;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  letter-spacing: 0.36em;
+  color: var(--color-ink);
+}
+.counter {
+  color: var(--color-muted);
+  text-align: right;
+}
+
+/* ───────── Phones and reduced motion: the list ───────── */
+.listView {
+  padding-block: var(--pad-t) var(--pad-b);
+}
+.listTitle {
+  max-width: 12ch;
+  margin-bottom: 1.25rem;
+}
+.listLead {
+  color: var(--color-muted);
+  margin-bottom: 2.5rem;
+}
+.list {
+  display: grid;
+  gap: 1rem;
+}
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, min(36%, 200px)) minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background:
+    linear-gradient(160deg, color-mix(in oklab, var(--tint) 22%, transparent), transparent 55%),
+    var(--color-surface);
+}
+.itemShot {
+  display: block;
+  aspect-ratio: 390 / 620;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--color-surface-2);
+}
+.itemShot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.itemBody {
+  min-width: 0;
+  align-self: center;
+}
+.itemName {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  line-height: 0.92;
+}
+.itemMeta {
+  margin: 0.6rem 0 1.1rem;
+  color: var(--color-gold-soft);
+}
+.itemBtn {
+  padding-inline: 1rem;
+}
+.itemBuilt {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (min-width: 820px) {
+  .list {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .item {
+    grid-template-columns: 1fr;
+  }
+  .itemShot {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (min-width: 820px) and (prefers-reduced-motion: no-preference) {
+  .stage {
+    display: block;
+  }
+  .listView {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .left {
+    grid-column: 1 / span 4;
+  }
+  .drumCol {
+    grid-column: 5 / span 6;
+  }
+  .right {
+    grid-column: 11 / span 2;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-block: 0.5rem;
+  }
+}
+
+@media (max-height: 760px) {
+  .built li:nth-child(n + 3) {
+    display: none;
+  }
+}
